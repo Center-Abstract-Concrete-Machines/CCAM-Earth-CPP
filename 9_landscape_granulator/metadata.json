@@ -1,0 +1,43 @@
+{
+  "name": "Landscape Granulator",
+  "description": "32-voice stereo granulator with scale-quantized grain pitch, freeze/overdub looping, a 4-band LFO-swept filter bank and a diffuse tape-warble reverb",
+  "author": {
+    "name": "AnimalGuide-MackHaber",
+    "url": "https://github.com/AnimalGuide-MackHaber"
+  },
+  "knobs": {
+    "1": "Grain size (80–750 ms per pass)",
+    "2": "Grain density (1–32 overlapping grains, level-compensated)",
+    "3": "Arp reach (grain pitch spread across the selected scale, −12 to +24 semitones; unison at CCW)",
+    "4": "Randomness (playhead scatter, micro-detune, octave leaps, freeze loop length 0.25–2 s)",
+    "5": "Filter / diffusion (filter bank sweep range + allpass diffusion amount)",
+    "6": "Reverb feedback (short to 20+ s tails)",
+    "7": "Reverb mix (equal-power, grains ↔ reverb)",
+    "8": "Dry / wet mix (equal-power, input ↔ effect)"
+  },
+  "switches": {
+    "1": "Arp scale (up=fifths/fourths/octaves, center=pentatonic add9, down=octaves + just intonation intervals)",
+    "2": "Grain direction (up=forward, center=50% random, down=reverse)"
+  },
+  "cv_in": {
+    "1": "Grain size modulation (bipolar, ±50%)",
+    "2": "Grain density modulation (bipolar, ±50%)",
+    "3": "Arp reach modulation (bipolar, ±50%)",
+    "4": "Space: filter/diffusion (±35%) and reverb feedback (±50%) together (bipolar)"
+  },
+  "gate_in": {
+    "1": "Freeze: holds the 2 s buffer and loops a slice while high (overrides overdub)",
+    "2": "Overdub: layers new input over the loop at 95% feedback while high"
+  },
+  "gate_out": {
+    "1": "High while freeze is active",
+    "2": "High while overdub is active"
+  },
+  "cv_out": {
+    "1": "unused",
+    "2": "Stereo pan LFO (0–5V)"
+  },
+  "leds": "Knob/modulation levels on LEDs 1–8; LED 7 locks on during freeze, LED 8 during overdub",
+  "audio_in": "In L alone is mono; patching In R switches to a stereo (L+R) blend",
+  "audio_out": "Stereo granulator + reverb, mixed with the dry input by knob 8"
+}
